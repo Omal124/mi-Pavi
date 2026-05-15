@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda de Botanas</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f8;
+}
+
+
+/* CARRITO A LA DERECHA */
+#carrito{
+    position: fixed;
+    right: 15px;
+    top: 120px;
+    width: 240px;
+}
+
+/* CAJA */
+.carrito{
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ESPACIO PARA LOS PRODUCTOS */
+main{
+    margin-right: 270px;
+}
+
+
+
+/* ENCABEZADO */
+header {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* NAV */
+nav {
+    background: #222;
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+/* PRODUCTOS */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 10px;
+}
+
+.producto {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.producto img {
+    width: 100%;
+    height: 220px;
+
+    object-fit: contain; /* muestra toda la imagen */
+    background: white;
+
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.precio {
+    color: #e53935;
+    font-weight: bold;
+}
+
+button {
+    background: #ff5722;
+    border: none;
+    padding: 8px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e64a19;
+}
+
+<style>
+/* CARRITO FIJO */
+#carrito {
+    position: fixed;
+    right: 15px;
+    top: 120px;
+
+    width: 250px;
+    z-index: 1000;
+}
+
+/* ESTILO DEL CARRITO */
+.carrito {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* PARA QUE NO TAPE LOS PRODUCTOS */
+main {
+    margin-right: 280px;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+@media (max-width: 768px) {
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+
+
+</head>
+<body>
+
+<header>
+    <h1>Tienda de Botanas</h1>
+    <p>Compra tus botanas favoritas de forma fácil y rápida</p>
+</header>
+
+<nav>
+    <a href="index.html">Volver</a>
+</nav>
+
+<main> <!-- 👈 AQUÍ EMPIEZA -->
+
+<section id="sabritas">
+    <h2>Productos de Sabritas</h2>
+
+    <div class="contenedor">
+
+        <article class="producto">
+            <img src="Limon.jpg" alt="Ruffles Queso">
+            <h3>Sabritas Limón</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Sabritas Limón',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Jalapeño.jpg" alt="Ruffles Queso">
+            <h3>Sabritas Jalapeño</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Sabritas Jalapeño',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Adobadas.jpg" alt="Ruffles Queso">
+            <h3>Sabritas Adobadas</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Sabritas Adobadas',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Flamin’ Hot.jpg" alt="Ruffles Queso">
+            <h3>Sabritas Flamin’ Hot</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Sabritas Flamin’ Hot',20)">Agregar al carrito</button>
+        </article>
+
+    </div>
+</section>
+
+
+<section id="doritos">
+    <h2>Productos  de Doritos</h2>
+
+    <div class="contenedor">
+
+        <article class="producto">
+            <img src="Doritos Flamin’ Hot.jpg" alt="Ruffles Queso">
+            <h3>Doritos Flamin’ Hot</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Doritos Flamin’ Hot',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Dinamita Chile Limón.jpg" alt="Ruffles Queso">
+            <h3>Doritos Dinamita Chile Limón</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Doritos Dinamita Chile Limón',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Incógnita.jpg" alt="Ruffles Queso">
+            <h3>Doritos Incógnita</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Doritos Incógnita',20)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Salsa Verde.jpg" alt="Ruffles Queso">
+            <h3>Doritos Salsa Verde</h3>
+            <p class="precio">$20</p>
+            <button onclick="comprar('Doritos Salsa Verde',20)">Agregar al carrito</button>
+        </article>
+
+    </div>
+</section>
+
+
+<section id="tostitos">
+    <h2>Productos de Tostitos</h2>
+
+    <div class="contenedor">
+
+        <article class="producto">
+            <img src="Tostitos Nacho Cheese.jpg" alt="Ruffles Queso">
+            <h3>Tostitos Nacho Cheese</h3>
+            <p class="precio">$18</p>
+            <button onclick="comprar('Tostitos Nacho Cheese',18)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="ostitos Flamin’ Hot.jpg" alt="Ruffles Queso">
+            <h3>Tostitos Flamin’ Hot</h3>
+            <p class="precio">$18</p>
+            <button onclick="comprar('Tostitos Flamin’ Hot',18)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Tostitos Totopos Horneados.jpg" alt="Ruffles Queso">
+            <h3>Tostitos Totopos Horneados</h3>
+            <p class="precio">$18</p>
+            <button onclick="comprar('Tostitos Totopos Horneados',18)">Agregar al carrito</button>
+        </article>
+
+    </div>
+</section>
+
+
+<section id="cheetos">
+    <h2>Productos de Cheetos</h2>
+
+    <div class="contenedor">
+
+        <article class="producto">
+            <img src="Cheetos Torciditos.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Torciditos</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Torciditos',17)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Cheetos Crunchy.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Crunchy</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Crunchy',17)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Cheetos Bolitas.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Bolitas</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Bolitas',17)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Cheetos Poffs.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Poffs</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Poffs',17)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Cheetos Mix.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Mix</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Mix',17)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Cheetos Jalapeño.jpg" alt="Ruffles Queso">
+            <h3>Cheetos Jalapeño</h3>
+            <p class="precio">$17</p>
+            <button onclick="comprar('Cheetos Jalapeño',17)">Agregar al carrito</button>
+        </article>
+
+
+    </div>
+</section>
+
+<section id="ruffles">
+    <h2>Productos de Ruffles</h2>
+
+    <div class="contenedor">
+
+        <article class="producto">
+            <img src="Ruffles Jamón.jpg" alt="Ruffles Queso">
+            <h3>Ruffles Jamón</h3>
+            <p class="precio">$19</p>
+            <button onclick="comprar('Ruffles Jamón',19)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Ruffles Salsa Roja.jpg" alt="Ruffles Queso">
+            <h3>Ruffles Salsa Roja</h3>
+            <p class="precio">$19</p>
+            <button onclick="comprar('Ruffles Salsa Roja',19)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Ruffles Fuego.jpg" alt="Ruffles Queso">
+            <h3>Ruffles Fuego</h3>
+            <p class="precio">$19</p>
+            <button onclick="comprar('Ruffles Fuego',19)">Agregar al carrito</button>
+        </article>
+
+        <article class="producto">
+            <img src="Ruffles Naturales.jpg" alt="Ruffles Queso">
+            <h3>Ruffles Naturales</h3>
+            <p class="precio">$19</p>
+            <button onclick="comprar('Ruffles Naturales',19)">Agregar al carrito</button>
+        </article>
+
+    </div>
+</section>
+
+<section>
+    <h2>Sobre la tienda</h2>
+    <p>Somos una tienda dedicada a ofrecer botanas a precios accesibles, brindando una experiencia de compra sencilla y clara.</p>
+</section> <!-- 👈 FALTABA ESTO -->
+
+<section id="carrito">
+    <h2>Carrito de compras</h2>
+
+    <div class="carrito">
+        <ul id="lista"></ul>
+        <h3>Total: $<span id="total">0</span></h3>
+
+        <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+</section>
+
+</main> <!-- 👈 ESTE ES EL CIERRE QUE TE FALTABA -->
+<footer>
+    <p>Contacto: botanas@email.com</p>
+    <p>&copy; 2026 Tienda de Botanas</p>
+</footer>
+
+<script>
+let total = 0;
+
+function comprar(nombre, precio) {
+    const lista = document.getElementById("lista");
+    const totalSpan = document.getElementById("total");
+
+    const item = document.createElement("li");
+    item.textContent = nombre + " - $" + precio;
+
+    lista.appendChild(item);
+
+    total += precio;
+    totalSpan.textContent = total;
+}
+
+function vaciarCarrito() {
+    document.getElementById("lista").innerHTML = "";
+    total = 0;
+    document.getElementById("total").textContent = total;
+}
+
+
+</script>
+<style>
+
+/* BOTONES ANIMADOS */
+button{
+
+    background: linear-gradient(
+        270deg,
+        #22c55e,
+        #3b82f6,
+        #f97316,
+        #e11d48
+    );
+
+    background-size: 600% 600%;
+
+    animation: coloresBoton 5s ease infinite;
+
+    border: none;
+    padding: 8px 12px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: transform 0.3s;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+button:hover{
+
+    transform: scale(1.08);
+
+}
+
+/* ANIMACIÓN DE COLORES */
+@keyframes coloresBoton{
+
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+
+}
+
+</style>
+<style>
+
+/* BOTÓN VOLVER ANIMADO */
+nav a{
+
+    background: linear-gradient(
+        270deg,
+        #ff9800,
+        #ff5722,
+        #3b82f6,
+        #22c55e,
+        #e11d48
+    );
+
+    background-size: 600% 600%;
+
+    animation: coloresVolver 5s ease infinite;
+
+    color: white;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: transform 0.3s;
+
+}
+
+/* EFECTO HOVER */
+nav a:hover{
+
+    transform: scale(1.08);
+
+}
+
+/* ANIMACIÓN */
+@keyframes coloresVolver{
+
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+
+}
+
+</style>
+</body>
+</html>
